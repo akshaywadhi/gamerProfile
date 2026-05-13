@@ -1,0 +1,856 @@
+/* ============================================
+   ENHANCEMENTS â€” All Fixes & Improvements
+   ============================================ */
+
+/* ===== 1. PRELOADER ===== */
+#preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: var(--bg-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#preloader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-logo {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 900;
+  background: var(--gradient-main);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 6px;
+  animation: pulse-glow 1.5s ease infinite;
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+
+  50% {
+    filter: brightness(1.6) drop-shadow(0 0 20px rgba(0, 212, 255, 0.8));
+  }
+}
+
+.preloader-bar-wrap {
+  width: 280px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.preloader-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--gradient-main);
+  animation: preload-fill 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes preload-fill {
+  to {
+    width: 100%;
+  }
+}
+
+.preloader-text {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+/* ===== 2. SCROLL PROGRESS BAR ===== */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: var(--gradient-main);
+  z-index: 10000;
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.6);
+  transition: width 0.1s linear;
+}
+
+/* ===== 3. HAMBURGER NAV (MOBILE) ===== */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 0.5rem;
+  z-index: 1100;
+  background: none;
+  border: none;
+}
+
+.hamburger span {
+  display: block;
+  width: 26px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--neon-blue);
+  transition: all 0.35s ease;
+  transform-origin: center;
+}
+
+.hamburger.open span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.hamburger.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+.mobile-nav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  transform: translateX(110%);
+  width: 280px;
+  height: 100vh;
+  background: rgba(10, 10, 15, 0.97);
+  backdrop-filter: blur(30px);
+  border-left: 1px solid rgba(0, 212, 255, 0.1);
+  z-index: 1050;
+  padding: 6rem 2.5rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  visibility: hidden;
+}
+
+.mobile-nav.open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.mobile-nav a {
+  display: block;
+  padding: 1rem 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.mobile-nav a::before {
+  content: 'â–¸';
+  margin-right: 0.75rem;
+  color: var(--neon-blue);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.mobile-nav a:hover {
+  color: var(--neon-blue);
+}
+
+.mobile-nav a:hover::before {
+  opacity: 1;
+}
+
+.mobile-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1040;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.mobile-overlay.open {
+  display: block;
+  opacity: 1;
+}
+
+@media (max-width: 900px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .mobile-overlay {
+    display: block;
+  }
+}
+
+/* ===== 4. ACTIVE NAV HIGHLIGHT ===== */
+.nav-links a.active {
+  color: var(--neon-blue) !important;
+}
+
+.nav-links a.active::after {
+  width: 100% !important;
+}
+
+/* ===== 5. GLITCH EFFECT ON HERO NAME ===== */
+.hero-name {
+  position: relative;
+}
+
+.hero-name::before,
+.hero-name::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: var(--gradient-main);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-family: var(--font-display);
+  font-size: inherit;
+  font-weight: 900;
+}
+
+.hero-name::before {
+  animation: glitch-1 3s infinite;
+  clip-path: polygon(0 15%, 100% 15%, 100% 35%, 0 35%);
+  transform: translateX(-3px);
+  opacity: 0.7;
+  filter: hue-rotate(90deg);
+}
+
+.hero-name::after {
+  animation: glitch-2 3s infinite;
+  clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+  transform: translateX(3px);
+  opacity: 0.7;
+  filter: hue-rotate(-90deg);
+}
+
+@keyframes glitch-1 {
+
+  0%,
+  90%,
+  100% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+
+  92% {
+    transform: translateX(-4px);
+    opacity: 0.7;
+  }
+
+  94% {
+    transform: translateX(4px);
+    opacity: 0.7;
+  }
+
+  96% {
+    transform: translateX(-2px);
+    opacity: 0.7;
+  }
+
+  98% {
+    transform: translateX(2px);
+    opacity: 0.7;
+  }
+}
+
+@keyframes glitch-2 {
+
+  0%,
+  88%,
+  100% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+
+  90% {
+    transform: translateX(4px);
+    opacity: 0.7;
+  }
+
+  92% {
+    transform: translateX(-4px);
+    opacity: 0.7;
+  }
+
+  94% {
+    transform: translateX(2px);
+    opacity: 0.7;
+  }
+
+  96% {
+    transform: translateX(-2px);
+    opacity: 0.7;
+  }
+}
+
+/* ===== 6. HUD CORNER BRACKETS ON CARDS ===== */
+.showcase-card::before,
+.showcase-card::after,
+.video-card::before,
+.video-card::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.showcase-card::before {
+  top: 8px;
+  left: 8px;
+  border-top: 2px solid var(--neon-blue);
+  border-left: 2px solid var(--neon-blue);
+}
+
+.showcase-card::after {
+  top: 8px;
+  right: 8px;
+  border-top: 2px solid var(--neon-blue);
+  border-right: 2px solid var(--neon-blue);
+}
+
+.showcase-card:hover::before,
+.showcase-card:hover::after {
+  opacity: 1;
+}
+
+.hud-br::before {
+  bottom: 8px;
+  left: 8px;
+  top: auto;
+  border-bottom: 2px solid var(--neon-blue);
+  border-left: 2px solid var(--neon-blue);
+  border-top: none;
+  border-right: none;
+}
+
+.hud-br::after {
+  bottom: 8px;
+  right: 8px;
+  top: auto;
+  border-bottom: 2px solid var(--neon-blue);
+  border-right: 2px solid var(--neon-blue);
+  border-top: none;
+  border-left: none;
+}
+
+/* ===== 7. THICKER SKILL BARS + GLOW ===== */
+.skill-bar {
+  height: 8px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-radius: 4px !important;
+  border: 1px solid rgba(0, 212, 255, 0.06);
+}
+
+.skill-fill {
+  height: 100% !important;
+  border-radius: 4px !important;
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.4) !important;
+  position: relative;
+  overflow: visible;
+}
+
+.skill-fill::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 8px var(--neon-blue), 0 0 20px rgba(0, 212, 255, 0.5);
+}
+
+/* ===== 8. ESPORTS PLAYER STATS CARD ===== */
+.esports-stats {
+  margin: 3rem auto 0;
+  max-width: 900px;
+  background: var(--bg-card);
+  border-radius: 16px;
+  border: 1px solid rgba(0, 212, 255, 0.1);
+  padding: 2rem 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.esports-stats::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gradient-main);
+}
+
+.stats-header {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+  color: var(--neon-blue);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.stats-header::before {
+  content: 'â—ˆ';
+  font-size: 1rem;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.5rem;
+}
+
+.stat-box {
+  text-align: center;
+}
+
+.stat-box-val {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--neon-blue);
+  margin-bottom: 0.25rem;
+}
+
+.stat-box-label {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.stat-divider {
+  width: 1px;
+  background: rgba(255, 255, 255, 0.05);
+  align-self: stretch;
+}
+
+@media (max-width: 700px) {
+  .stats-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .stat-divider {
+    display: none;
+  }
+}
+
+/* ===== 9. LIGHTBOX ===== */
+#lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(20px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s ease;
+  padding: 2rem;
+}
+
+#lightbox.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+#lightbox img {
+  max-width: 90vw;
+  max-height: 88vh;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  box-shadow: 0 0 60px rgba(0, 212, 255, 0.15);
+  object-fit: contain;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 2rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0.5rem;
+  transition: color 0.3s ease;
+  line-height: 1;
+  background: none;
+  border: none;
+}
+
+.lightbox-close:hover {
+  color: var(--neon-red);
+}
+
+.lightbox-caption {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  color: var(--neon-blue);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 2rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 1rem;
+  background: rgba(0, 212, 255, 0.08);
+  border: 1px solid rgba(0, 212, 255, 0.15);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  line-height: 1;
+  user-select: none;
+}
+
+.lightbox-nav:hover {
+  color: var(--neon-blue);
+  background: rgba(0, 212, 255, 0.15);
+}
+
+.lightbox-prev {
+  left: 1.5rem;
+}
+
+.lightbox-next {
+  right: 1.5rem;
+}
+
+/* Lightbox cursor on image cards */
+.showcase-card,
+.interior-card {
+  cursor: zoom-in;
+}
+
+/* ===== 10. BEFORE/AFTER SLIDER (Interior) ===== */
+.before-after-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  aspect-ratio: 21/9;
+  cursor: ew-resize;
+  border: 1px solid rgba(255, 45, 85, 0.1);
+}
+
+.before-after-wrap .ba-after {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  width: 50%;
+  transition: none;
+}
+
+.before-after-wrap .ba-after img,
+.before-after-wrap .ba-before img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.before-after-wrap .ba-before {
+  position: absolute;
+  inset: 0;
+}
+
+.ba-divider {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 100%;
+  background: var(--neon-red);
+  z-index: 10;
+  box-shadow: 0 0 12px rgba(255, 45, 85, 0.6);
+  cursor: ew-resize;
+}
+
+.ba-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--neon-red);
+  border: 3px solid #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 20px rgba(255, 45, 85, 0.5);
+  color: #fff;
+  font-size: 0.9rem;
+  cursor: ew-resize;
+  user-select: none;
+}
+
+.ba-label {
+  position: absolute;
+  top: 1rem;
+  padding: 0.3rem 0.8rem;
+  background: rgba(10, 10, 15, 0.85);
+  border-radius: 4px;
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.ba-label.before {
+  left: 1rem;
+  color: var(--text-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ba-label.after {
+  right: 1rem;
+  color: var(--neon-red);
+  border: 1px solid rgba(255, 45, 85, 0.3);
+}
+
+/* ===== 11. SECTION DIVIDERS ===== */
+.section-divider {
+  position: relative;
+  height: 60px;
+  overflow: hidden;
+  margin: 0;
+}
+
+.section-divider svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ===== 12. META FIX â€” noscript fallback ===== */
+noscript .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* ===== 13. VIDEO HEIGHT FIX ===== */
+.native-video-card video {
+  height: 300px !important;
+}
+
+/* ===== 14. HOVER GLOW ON SOCIAL LINKS ===== */
+.social-link:hover {
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.12);
+}
+
+.social-link:hover .social-icon.ig {
+  box-shadow: 0 0 14px rgba(255, 45, 85, 0.3);
+}
+
+.social-link:hover .social-icon.yt {
+  box-shadow: 0 0 14px rgba(255, 45, 85, 0.3);
+}
+
+.social-link:hover .social-icon.dc {
+  box-shadow: 0 0 14px rgba(88, 101, 242, 0.3);
+}
+
+.social-link:hover .social-icon.be {
+  box-shadow: 0 0 14px rgba(0, 212, 255, 0.3);
+}
+
+/* ===== 15. SCANLINE OVERLAY on showcase cards ===== */
+.showcase-card::before {
+  content: '' !important;
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px,
+      rgba(0, 0, 0, 0.04) 2px, rgba(0, 0, 0, 0.04) 4px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  border: none !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+.showcase-card:hover::before {
+  opacity: 1;
+}
+
+/* HUD corners â€” use inner elements instead */
+.showcase-card .hud-tl,
+.showcase-card .hud-tr,
+.showcase-card .hud-bl,
+.showcase-card .hud-br {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.showcase-card .hud-tl {
+  top: 8px;
+  left: 8px;
+  border-top: 2px solid var(--neon-blue);
+  border-left: 2px solid var(--neon-blue);
+}
+
+.showcase-card .hud-tr {
+  top: 8px;
+  right: 8px;
+  border-top: 2px solid var(--neon-blue);
+  border-right: 2px solid var(--neon-blue);
+}
+
+.showcase-card .hud-bl {
+  bottom: 8px;
+  left: 8px;
+  border-bottom: 2px solid var(--neon-blue);
+  border-left: 2px solid var(--neon-blue);
+}
+
+.showcase-card .hud-br {
+  bottom: 8px;
+  right: 8px;
+  border-bottom: 2px solid var(--neon-blue);
+  border-right: 2px solid var(--neon-blue);
+}
+
+.showcase-card:hover .hud-tl,
+.showcase-card:hover .hud-tr,
+.showcase-card:hover .hud-bl,
+.showcase-card:hover .hud-br {
+  opacity: 1;
+}
+
+
+
+/* ===== BACK TO TOP BUTTON ===== */
+#backToTop {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 999;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  color: var(--neon-blue);
+  font-size: 1.2rem;
+  font-family: var(--font-display);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: all 0.4s ease;
+  box-shadow: 0 0 16px rgba(0, 212, 255, 0.15);
+}
+
+#backToTop.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+#backToTop:hover {
+  background: rgba(0, 212, 255, 0.15);
+  box-shadow: 0 0 28px rgba(0, 212, 255, 0.35);
+  transform: translateY(-4px);
+}
+
+/* ===== TWITCH SOCIAL ICON ===== */
+.social-icon.tw {
+  background: rgba(145, 70, 255, 0.15);
+  color: #9146ff;
+}
+
+.social-link:hover .social-icon.tw {
+  box-shadow: 0 0 14px rgba(145, 70, 255, 0.4);
+}
+
+/* ===== SOCIAL GRID â€” 4 cols for 7 links ===== */
+.social-grid {
+  grid-template-columns: repeat(4, 1fr) !important;
+}
+
+@media (max-width: 900px) {
+  .social-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .social-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ===== SKILL-BAR overflow fix for dot indicator ===== */
+.skill-bar {
+  overflow: visible !important;
+}
+
+.skill-fill::after {
+  z-index: 2;
+}
+
+/* ===== ANIMATION SECTION - use real images ===== */
+/* Already fixed via HTML - just ensure images cover correctly */
+
+/* ===== SECTION HEIGHT â€” no forced 100vh on skills/achievements ===== */
+#skills.section,
+#achievements.section,
+#contact.section {
+  min-height: auto;
+  padding: 6rem 5%;
+}

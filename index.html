@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS STUDIO — Gaming • 3D Art • Design</title>
+  <meta name="description"
+    content="Professional gaming portfolio — Esports, 3D Character Design, Interior Design & Animation by NEXUS STUDIO." />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Open Graph / Social Share -->
+  <meta property="og:title" content="NEXUS STUDIO — Gaming Portfolio"/>
+  <meta property="og:description" content="Professional Gamer, 3D Artist, Interior Designer & Animator"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="assets/battel field images/030.jpg"/>
+  <meta property="og:url" content="https://nexusstudio.gg"/>
+  <!-- Enhancements -->
+  <link rel="stylesheet" href="enhancements.css"/>
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+
+<body>
+  <!-- Scroll Progress -->
+  <div id="scroll-progress"></div>
+
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="preloader-logo">NEXUS</div>
+    <div class="preloader-bar-wrap"><div class="preloader-bar"></div></div>
+    <div class="preloader-text">Loading Portfolio...</div>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox">
+    <button class="lightbox-close" id="lbClose">✕</button>
+    <div class="lightbox-nav lightbox-prev" id="lbPrev">‹</div>
+    <div class="lightbox-nav lightbox-next" id="lbNext">›</div>
+    <img id="lbImg" src="" alt="Lightbox Image"/>
+    <div class="lightbox-caption" id="lbCaption"></div>
+  </div>
+
+  <!-- Mobile Nav Overlay -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <!-- Mobile Nav -->
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="#about">About</a>
+    <a href="#showcase">Showcase</a>
+    <a href="#characters">Characters</a>
+    <a href="#videos">Videos</a>
+    <a href="#interior">Interior</a>
+    <a href="#animation">Animation</a>
+    <a href="#skills">Skills</a>
+    <a href="#achievements">Awards</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+
+  <!-- Cursor Glow -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- Floating Particles -->
+  <div id="particles"></div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="mainNav">
+    <a href="#hero" class="nav-logo">NEXUS</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#showcase">Showcase</a></li>
+      <li><a href="#characters">Characters</a></li>
+      <li><a href="#videos">Videos</a></li>
+      <li><a href="#interior">Interior</a></li>
+      <li><a href="#animation">Animation</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#achievements">Awards</a></li>
+      <li><a href="#contact">Contact</a></li>
+      </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMobileNav()"><span></span><span></span><span></span></button>
+  </nav>
+
+  <!-- ========== 1. HERO / COVER ========== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <img src="assets/hero_character.png" alt="Gaming Character Art" />
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge"><span class="badge-dot"></span> AVAILABLE FOR PROJECTS</div>
+      <h1 class="hero-name">NEXUS STUDIO</h1>
+      <p class="hero-tagline">Gaming &bull; 3D Art &bull; Interior Design &bull; Animation</p>
+      <a href="#showcase" class="hero-cta"><span>EXPLORE WORK</span> <span>→</span></a>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ========== 2. ABOUT ========== -->
+  <section class="section" id="about">
+    <div class="section-header reveal">
+      <span class="section-tag">// Who We Are</span>
+      <h2 class="section-title">ABOUT NEXUS</h2>
+      <p class="section-subtitle">Where competitive gaming meets creative artistry</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-image-wrap reveal">
+        <img src="assets/gaming_room.png" alt="Gaming Setup" />
+        <div class="about-image-frame"></div>
+      </div>
+      <div class="about-text reveal">
+        <h3>Professional Gamer &amp; 3D Artist</h3>
+        <p>NEXUS STUDIO is a multidisciplinary creative studio at the intersection of competitive gaming, 3D art, and
+          design. With over 8 years of experience across esports, character design, and architectural visualization, we
+          deliver cinematic-quality work for gaming studios, esports organizations, and premium brands.</p>
+        <p>Our expertise spans real-time rendering, character modeling, environment design, and immersive interior
+          concepts — all powered by a deep understanding of gaming culture and visual storytelling.</p>
+        <div class="about-stats">
+          <div class="stat-item">
+            <div class="stat-number">150+</div>
+            <div class="stat-label">Projects</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">8+</div>
+            <div class="stat-label">Years Exp</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">40+</div>
+            <div class="stat-label">Clients</div>
+          </div>
+        </div>
+              <div class="esports-stats reveal">
+          <div class="stats-header">Player Statistics</div>
+          <div class="stats-row">
+            <div class="stat-box"><div class="stat-box-val">2.8</div><div class="stat-box-label">K/D Ratio</div></div>
+            <div class="stat-divider"></div>
+            <div class="stat-box"><div class="stat-box-val">68%</div><div class="stat-box-label">Win Rate</div></div>
+            <div class="stat-divider"></div>
+            <div class="stat-box"><div class="stat-box-val">4,200+</div><div class="stat-box-label">Hours Played</div></div>
+            <div class="stat-divider"></div>
+            <div class="stat-box"><div class="stat-box-val">TOP 1%</div><div class="stat-box-label">Global Rank</div></div>
+            <div class="stat-divider"></div>
+            <div class="stat-box"><div class="stat-box-val">32</div><div class="stat-box-label">Tournaments</div></div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /about-grid -->
+  </section>
+
+  <!-- ========== 3. GAMING SHOWCASE ========== -->
+  <section class="section" id="showcase">
+    <div class="section-header reveal">
+      <span class="section-tag">// Portfolio</span>
+      <h2 class="section-title">GAMING SHOWCASE</h2>
+      <p class="section-subtitle">Tournament highlights, gameplay moments & professional setup</p>
+    </div>
+    <div class="showcase-grid">
+      <div class="showcase-card reveal">
+        <img src="assets/battel field images/030.jpg" alt="Battlefield Action" />
+        <span class="card-tag">Esports</span>
+        <div class="card-overlay">
+          <h4>CHAMPIONSHIP FINALS</h4>
+          <p>Regional Esports Tournament — 1st Place</p>
+        </div>
+      </div>
+      <div class="showcase-card reveal">
+        <img src="assets/battel field images/031.jpg" alt="Combat Scene" />
+        <span class="card-tag">FPS</span>
+        <div class="card-overlay">
+          <h4>COMBAT HIGHLIGHT</h4>
+          <p>Battlefield — Squad wipe, ranked match</p>
+        </div>
+      </div>
+      <div class="showcase-card reveal">
+        <img src="assets/battel field images/033.jpg" alt="Squad Action" />
+        <span class="card-tag">Squad</span>
+        <div class="card-overlay">
+          <h4>SQUAD TACTICS</h4>
+          <p>4-man squad push — ranked Victory Royale</p>
+        </div>
+      </div>
+      <div class="showcase-card reveal">
+        <img src="assets/battel field images/035.jpg" alt="Tournament Moment" />
+        <span class="card-tag">Ranked</span>
+        <div class="card-overlay">
+          <h4>RANKED MATCH</h4>
+          <p>Diamond tier push — top 0.1% server ranking</p>
+        </div>
+      </div>
+      <div class="showcase-card reveal">
+        <img src="assets/battel field images/038.jpg" alt="Gameplay Action" />
+        <span class="card-tag">Art</span>
+        <div class="card-overlay">
+          <h4>IN-GAME ASSETS</h4>
+          <p>Custom weapon skins & character cosmetics</p>
+        </div>
+      </div>
+      <div class="showcase-card reveal">
+        <img src="assets/battel field images/041.jpg" alt="Pro Gaming" />
+        <span class="card-tag">BTS</span>
+        <div class="card-overlay">
+          <h4>BEHIND THE SCENES</h4>
+          <p>Development pipeline & production workflow</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 4. 3D CHARACTER DESIGN ========== -->
+  <section class="section" id="characters">
+    <div class="section-header reveal">
+      <span class="section-tag">// 3D Art</span>
+      <h2 class="section-title">CHARACTER DESIGN</h2>
+      <p class="section-subtitle">High-poly sculpts, game-ready models & concept art</p>
+    </div>
+    <div class="showcase-grid">
+      <div class="showcase-card reveal" style="grid-column: span 2;">
+        <img src="assets/character images/01.jpg" alt="Character Hero Shot" />
+        <span class="card-tag">Turnaround</span>
+        <div class="card-overlay">
+          <h4>CYBER WARRIOR — FULL TURNAROUND</h4>
+          <p>Front, side & back views • 80K poly • PBR textures</p>
+        </div>
+      </div>
+      <div class="showcase-card reveal">
+        <img src="assets/character images/02.jpg" alt="Character Front View" />
+        <span class="card-tag">Hero Shot</span>
+        <div class="card-overlay">
+          <h4>CINEMATIC HERO SHOT</h4>
+          <p>Unreal Engine 5 • Lumen GI • Nanite</p>
+        </div>
+      </div>
+      <div class="showcase-card reveal">
+        <img src="assets/character images/03.jpg" alt="Character Side View" />
+        <span class="card-tag">Wireframe</span>
+        <div class="card-overlay">
+          <h4>TOPOLOGY SHOWCASE</h4>
+          <p>Clean edge flow for animation-ready mesh</p>
+        </div>
+      </div>
+      <div class="showcase-card reveal">
+        <img src="assets/character images/04.jpg" alt="Weapon Design" />
+        <span class="card-tag">Weapons</span>
+        <div class="card-overlay">
+          <h4>WEAPON CONCEPTS</h4>
+          <p>Hard-surface modeling • Substance Painter textures</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 5. GAMEPLAY VIDEOS ========== -->
+  <section class="section" id="videos">
+    <div class="section-header reveal">
+      <span class="section-tag">// Media</span>
+      <h2 class="section-title">GAMEPLAY VIDEOS</h2>
+      <p class="section-subtitle">Cinematic trailers, highlight reels & content showcase</p>
+    </div>
+        <div class="video-grid">
+      <div class="video-card reveal native-video-card">
+        <video controls preload="none" poster="assets/battel field images/030.jpg">
+          <source src="assets/viedo/Snapchat-1045366990.mp4" type="video/mp4" />
+        </video>
+        <div class="video-info"><h4>BGMI — RANKED MATCH</h4><span>Conqueror Push • 28 Kills • Chicken Dinner</span></div>
+      </div>
+      <div class="video-card reveal native-video-card">
+        <video controls preload="none" poster="assets/battel field images/031.jpg">
+          <source src="assets/viedo/Snapchat-116600064.mp4" type="video/mp4" />
+        </video>
+        <div class="video-info"><h4>BGMI — SQUAD WIPE</h4><span>Final Zone • 4v4 Clutch • Full Squad Elimination</span></div>
+      </div>
+      <div class="video-card reveal native-video-card">
+        <video controls preload="none" poster="assets/battel field images/033.jpg">
+          <source src="assets/viedo/Snapchat-1232117698.mp4" type="video/mp4" />
+        </video>
+        <div class="video-info"><h4>BGMI — SOLO vs SQUAD</h4><span>Solo Mode • 18 Kills • Top 1 Server Rank</span></div>
+      </div>
+      <div class="video-card reveal native-video-card">
+        <video controls preload="none" poster="assets/battel field images/035.jpg">
+          <source src="assets/viedo/Snapchat-1337816813.mp4" type="video/mp4" />
+        </video>
+        <div class="video-info"><h4>TOURNAMENT HIGHLIGHTS</h4><span>Regional Finals 2025 • 1st Place • MVP Round</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 6. INTERIOR DESIGN ========== -->
+  <section class="section" id="interior">
+    <div class="section-header reveal">
+      <span class="section-tag">// Spaces</span>
+      <h2 class="section-title">INTERIOR DESIGN</h2>
+      <p class="section-subtitle">Gaming rooms, luxury spaces & architectural visualization</p>
+    </div>
+    <div class="interior-grid">
+      <div class="interior-card large reveal">
+        <img src="assets/gaming_room.png" alt="Luxury Gaming Room" />
+        <div class="interior-label">
+          <h4>LUXURY GAMING SUITE</h4>
+          <p>Premium RGB setup • 3D ArchViz render</p>
+        </div>
+      </div>
+      <div class="interior-card reveal">
+        <img src="assets/gaming_room.png" alt="Streaming Studio" style="filter: hue-rotate(30deg) brightness(0.9);" />
+        <div class="interior-label">
+          <h4>STREAMING STUDIO</h4>
+          <p>Content creation workspace concept</p>
+        </div>
+      </div>
+      <div class="interior-card reveal">
+        <img src="assets/gaming_room.png" alt="Esports Lounge" style="filter: hue-rotate(-30deg) saturate(1.3);" />
+        <div class="interior-label">
+          <h4>ESPORTS LOUNGE</h4>
+          <p>Team practice room • Modular design</p>
+        </div>
+      </div>
+      <div class="interior-card large reveal">
+        <img src="assets/gaming_room.png" alt="Before vs After"
+          style="filter: sepia(0.15) hue-rotate(180deg) brightness(0.85);" />
+        <div class="interior-label">
+          <h4>BEFORE → AFTER</h4>
+          <p>Complete room transformation • Client project</p>
+        </div>
+      </div>
+                <!-- Before/After Slider -->
+      <div class="before-after-wrap large reveal" style="grid-column: span 2;">
+        <div class="ba-before">
+          <img src="assets/gaming_room.png" alt="Before" style="filter: grayscale(0.7) sepia(0.3);"/>
+        </div>
+        <div class="ba-after">
+          <img src="assets/gaming_room.png" alt="After"/>
+        </div>
+        <div class="ba-divider">
+          <div class="ba-handle">⟺</div>
+        </div>
+        <span class="ba-label before">BEFORE</span>
+        <span class="ba-label after">AFTER</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 7. 3D ANIMATION ========== -->
+  <section class="section" id="animation">
+    <div class="section-header reveal">
+      <span class="section-tag">// Motion</span>
+      <h2 class="section-title">3D ANIMATION</h2>
+      <p class="section-subtitle">Character animation, motion design &amp; rendering pipeline</p>
+    </div>
+    <div class="showcase-grid">
+      <div class="showcase-card reveal">
+        <img src="assets/character images/05.jpg" alt="Character Animation" />
+        <span class="card-tag">Wireframe</span>
+        <div class="card-overlay">
+          <h4>WIREFRAME PREVIEW</h4>
+          <p>Animation rig with IK/FK controls</p>
+        </div>
+      </div>
+      <div class="showcase-card reveal">
+        <img src="assets/character images/06.jpg" alt="Motion Capture Scene" />
+        <span class="card-tag">Motion</span>
+        <div class="card-overlay">
+          <h4>COMBAT ANIMATION</h4>
+          <p>60fps motion-captured attack sequence</p>
+        </div>
+      </div>
+      <div class="showcase-card reveal">
+        <img src="assets/character images/07.jpg" alt="Render Pipeline" />
+        <span class="card-tag">Process</span>
+        <div class="card-overlay">
+          <h4>RENDER PIPELINE</h4>
+          <p>Multi-pass compositing workflow</p>
+        </div>
+      </div>
+      <div class="showcase-card reveal">
+        <img src="assets/battel field images/041.jpg" alt="Pro Gaming" style="filter: hue-rotate(60deg);" />
+        <span class="card-tag">BTS</span>
+        <div class="card-overlay">
+          <h4>BEHIND THE SCENES</h4>
+          <p>Blender Cycles to After Effects pipeline</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 8. SKILLS ========== -->
+  <section class="section" id="skills">
+    <div class="section-header reveal">
+      <span class="section-tag">// Expertise</span>
+      <h2 class="section-title">SKILLS &amp; TOOLS</h2>
+      <p class="section-subtitle">Professional-grade tools we master every day</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-item reveal">
+        <div class="skill-top">
+          <div class="skill-name">
+            <div class="skill-icon">🎨</div> Blender
+          </div>
+          <span class="skill-percent">95%</span>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-fill" data-width="95"></div>
+        </div>
+      </div>
+      <div class="skill-item reveal">
+        <div class="skill-top">
+          <div class="skill-name">
+            <div class="skill-icon">🎮</div> Unreal Engine
+          </div>
+          <span class="skill-percent">92%</span>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-fill" data-width="92"></div>
+        </div>
+      </div>
+      <div class="skill-item reveal">
+        <div class="skill-top">
+          <div class="skill-name">
+            <div class="skill-icon">⚡</div> Unity
+          </div>
+          <span class="skill-percent">85%</span>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-fill" data-width="85"></div>
+        </div>
+      </div>
+      <div class="skill-item reveal">
+        <div class="skill-top">
+          <div class="skill-name">
+            <div class="skill-icon">🗿</div> Maya
+          </div>
+          <span class="skill-percent">88%</span>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-fill" data-width="88"></div>
+        </div>
+      </div>
+      <div class="skill-item reveal">
+        <div class="skill-top">
+          <div class="skill-name">
+            <div class="skill-icon">🖼️</div> Photoshop
+          </div>
+          <span class="skill-percent">90%</span>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-fill" data-width="90"></div>
+        </div>
+      </div>
+      <div class="skill-item reveal">
+        <div class="skill-top">
+          <div class="skill-name">
+            <div class="skill-icon">🎬</div> After Effects
+          </div>
+          <span class="skill-percent">87%</span>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-fill" data-width="87"></div>
+        </div>
+      </div>
+      <div class="skill-item reveal">
+        <div class="skill-top">
+          <div class="skill-name">
+            <div class="skill-icon">🏗️</div> 3ds Max
+          </div>
+          <span class="skill-percent">82%</span>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-fill" data-width="82"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 9. ACHIEVEMENTS ========== -->
+  <section class="section" id="achievements">
+    <div class="section-header reveal">
+      <span class="section-tag">// Recognition</span>
+      <h2 class="section-title">ACHIEVEMENTS</h2>
+      <p class="section-subtitle">Milestones, awards & professional recognition</p>
+    </div>
+    <div class="achievements-grid">
+      <div class="achievement-card reveal">
+        <div class="achievement-icon">🏆</div>
+        <h4>Regional Champion 2025</h4>
+        <p>1st place in South Asia Esports Championship — FPS Division</p>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="achievement-icon">🎖️</div>
+        <h4>Blender Certified</h4>
+        <p>Official Blender Foundation professional certification</p>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="achievement-icon">🌟</div>
+        <h4>Featured on ArtStation</h4>
+        <p>Staff-picked for character design showcase — 50K+ views</p>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="achievement-icon">🤝</div>
+        <h4>AAA Studio Collab</h4>
+        <p>Contracted character artist for indie AAA studio project</p>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="achievement-icon">📺</div>
+        <h4>100K Subscribers</h4>
+        <p>YouTube gaming & tutorial channel milestone</p>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="achievement-icon">🎯</div>
+        <h4>40+ Client Projects</h4>
+        <p>Interior design, 3D art & gaming content for global clients</p>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="achievement-icon">🎓</div>
+        <h4>UE5 Certified</h4>
+        <p>Epic Games Unreal Engine developer certification</p>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="achievement-icon">🏅</div>
+        <h4>Design Award 2024</h4>
+        <p>Best Gaming Interior Design — ArchViz Competition</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 10. CONTACT ========== -->
+  <section class="section" id="contact">
+    <div class="contact-content reveal">
+      <span class="section-tag">// Get In Touch</span>
+      <h2 class="contact-heading">LET'S CREATE SOMETHING EPIC</h2>
+      <p class="contact-sub">Available for esports projects, 3D commissions, interior design & creative collaborations.
+      </p>
+      <div class="social-grid">
+        <a class="social-link" href="#" target="_blank">
+          <div class="social-icon ig">📸</div>
+          <div class="social-text"><span>Instagram</span><small>@nexus.studio</small></div>
+        </a>
+        <a class="social-link" href="#" target="_blank">
+          <div class="social-icon yt">▶️</div>
+          <div class="social-text"><span>YouTube</span><small>NEXUS Gaming</small></div>
+        </a>
+        <a class="social-link" href="#" target="_blank">
+          <div class="social-icon dc">💬</div>
+          <div class="social-text"><span>Discord</span><small>NEXUS#0001</small></div>
+        </a>
+        <a class="social-link" href="#" target="_blank">
+          <div class="social-icon be">🎨</div>
+          <div class="social-text"><span>Behance</span><small>behance.net/nexus</small></div>
+        </a>
+        <a class="social-link" href="#" target="_blank">
+          <div class="social-icon as">🌐</div>
+          <div class="social-text"><span>ArtStation</span><small>artstation.com/nexus</small></div>
+        </a>
+        <a class="social-link" href="#" target="_blank">
+          <div class="social-icon em">✉️</div>
+          <div class="social-text"><span>Email</span><small>hello@nexusstudio.gg</small></div>
+        </a>
+        <a class="social-link" href="#" target="_blank">
+          <div class="social-icon tw">🟣</div>
+          <div class="social-text"><span>Twitch</span><small>twitch.tv/nexusstudio</small></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© <span id="footerYear">2026</span> NEXUS STUDIO — Gaming • 3D Art • Interior Design • Animation</p>
+  </footer>
+
+  <script>
+    // ===== Cursor Glow =====
+    const glow = document.getElementById('cursorGlow');
+    document.addEventListener('mousemove', e => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+
+    // ===== Nav Scroll Effect =====
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 80);
+    });
+
+    // ===== Scroll Reveal =====
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 100);
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // ===== Skill Bars Animation =====
+    const skillFills = document.querySelectorAll('.skill-fill');
+    const skillObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.width = entry.target.dataset.width + '%';
+          skillObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    skillFills.forEach(el => { el.style.width = '0%'; skillObserver.observe(el); });
+
+    // ===== Floating Particles =====
+    const particleContainer = document.getElementById('particles');
+    particleContainer.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;';
+    const colors = ['rgba(0,212,255,0.4)', 'rgba(168,85,247,0.4)', 'rgba(255,45,85,0.3)'];
+    function spawnParticle() {
+      const p = document.createElement('div');
+      p.className = 'float-particle';
+      const size = Math.random() * 4 + 1;
+      p.style.cssText = `
+    width:${size}px; height:${size}px; left:${Math.random() * 100}%;
+    background:${colors[Math.floor(Math.random() * colors.length)]};
+    animation-duration:${Math.random() * 8 + 6}s; animation-delay:${Math.random() * 3}s;
+  `;
+      particleContainer.appendChild(p);
+      setTimeout(() => p.remove(), 15000);
+    }
+    setInterval(spawnParticle, 500);
+
+    // ===== Counter Animation =====
+    const statNumbers = document.querySelectorAll('.stat-number');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const text = el.textContent;
+          const num = parseInt(text);
+          const suffix = text.replace(/[0-9]/g, '');
+          let current = 0;
+          const step = Math.ceil(num / 40);
+          const timer = setInterval(() => {
+            current += step;
+            if (current >= num) { current = num; clearInterval(timer); }
+            el.textContent = current + suffix;
+          }, 30);
+          counterObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+    statNumbers.forEach(el => counterObserver.observe(el));
+  </script>
+    <!-- Back to Top -->
+  <button id="backToTop" aria-label="Back to top">↑</button>
+
+  <script>
+    /* ===== BULLETPROOF NAV — direct style manipulation, no CSS class dependency ===== */
+    var _navOpen = false;
+
+    function toggleMobileNav() {
+      var nav     = document.getElementById('mobileNav');
+      var btn     = document.getElementById('hamburger');
+      var overlay = document.getElementById('mobileOverlay');
+      if (!nav) { console.error('mobileNav element not found'); return; }
+
+      _navOpen = !_navOpen;
+
+      if (_navOpen) {
+        /* OPEN */
+        nav.style.cssText     = 'transform:translateX(0);visibility:visible;display:flex;';
+        if (overlay) { overlay.style.display='block'; setTimeout(function(){ overlay.style.opacity='1'; }, 10); }
+        if (btn) {
+          btn.children[0].style.cssText = 'transform:rotate(45deg) translate(5px,5px);';
+          btn.children[1].style.cssText = 'opacity:0;transform:scaleX(0);';
+          btn.children[2].style.cssText = 'transform:rotate(-45deg) translate(5px,-5px);';
+        }
+        document.body.style.overflowY = 'hidden';
+      } else {
+        /* CLOSE */
+        nav.style.cssText     = 'transform:translateX(110%);visibility:hidden;display:flex;';
+        if (overlay) { overlay.style.opacity='0'; setTimeout(function(){ overlay.style.display='none'; }, 400); }
+        if (btn) {
+          btn.children[0].style.cssText = '';
+          btn.children[1].style.cssText = '';
+          btn.children[2].style.cssText = '';
+        }
+        document.body.style.overflowY = '';
+      }
+    }
+
+    /* Init: ensure nav starts hidden */
+    window.addEventListener('DOMContentLoaded', function() {
+      var nav = document.getElementById('mobileNav');
+      if (nav) nav.style.cssText = 'transform:translateX(110%);visibility:hidden;display:flex;';
+      var overlay = document.getElementById('mobileOverlay');
+      if (overlay) { overlay.style.display='none'; overlay.style.opacity='0'; }
+
+      /* Overlay click closes menu */
+      var ov = document.getElementById('mobileOverlay');
+      if (ov) ov.addEventListener('click', function() { if(_navOpen) toggleMobileNav(); });
+
+      /* Nav links close menu */
+      document.querySelectorAll('#mobileNav a').forEach(function(a) {
+        a.addEventListener('click', function() { if(_navOpen) toggleMobileNav(); });
+      });
+
+      /* ESC closes menu */
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && _navOpen) toggleMobileNav();
+      });
+    });
+  </script>
+  <script src="enhancements.js"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
